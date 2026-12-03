@@ -1,13 +1,13 @@
 {
-  "name": "Mehmetöztürk tr",
-  "version": "1.0.1",
+  "name": "Mehmetöztürk TR",
+  "version": "2.1.0",
   "author": "Mehmetöztürk",
-  "description": "7 depodan ayiklanmis, cakismayan Turkce dublaj ve yerli dizi/film saglayicilari",
+  "description": "7 depodan ayıklanmış; anime ve sadece altyazılı siteler hariç, tekrar etmeyen Türkçe dublaj ve yerli dizi/film/TV sağlayıcıları",
   "scrapers": [
     {
       "id": "anthology_tv",
       "name": "Anthology Canlı TV",
-      "description": "Tüm Türkçe Ulusal, Spor, Haber, Sinema, Belgesel, Çocuk, Müzik ve Yerel Canlı TV kanalları tek bir birleşik Vessel eklentisinde.",
+      "description": "Tüm Türkçe Ulusal, Spor, Haber, Sinema, Belgesel, Çocuk, Müzik ve Yerel Canlı TV kanalları.",
       "version": "1.8.45",
       "author": "falsisdev",
       "supportedTypes": ["tv", "channel"],
@@ -34,7 +34,7 @@
     {
       "id": "anthology_diziler",
       "name": "Anthology Diziler (Ulusal Ağlar)",
-      "description": "NOW TV, Show TV, Kanal D, Star TV, ATV, TV2 ve TRT 1 resmi ağlarından yerli dizi bölümleri (1080p HLS/MP4).",
+      "description": "NOW TV, Show TV, Kanal D, Star TV, ATV, TV2 ve TRT 1 resmi ağlarından yerli dizi bölümleri.",
       "version": "1.8.45",
       "author": "falsisdev",
       "supportedTypes": ["movie", "tv"],
@@ -43,7 +43,11 @@
       "formats": ["hls", "m3u8"],
       "logo": "https://githubusercontent.com",
       "catalogs": [
-        { "id": "anthology_diziler", "name": "Anthology Dizi (TV Ağları)", "type": "series" }
+        {
+          "id": "anthology_diziler",
+          "name": "Anthology Dizi (TV Ağları)",
+          "type": "series"
+        }
       ],
       "resources": ["catalog", "meta", "stream"],
       "contentLanguage": ["tr"],
@@ -64,9 +68,62 @@
       "supportsExternalPlayer": true
     },
     {
+      "id": "nuvio-tr-hd",
+      "name": "Nuvio TR HD",
+      "description": "Film ve diziler için online yayın, MP4/MKV indirme ve Türkçe dublaj/altyazı seçenekleri.",
+      "version": "2.0.6",
+      "author": "Nuvio TR HD",
+      "supportedTypes": ["movie", "tv"],
+      "filename": "https://github.io",
+      "enabled": true,
+      "formats": ["mp4", "mkv", "hls"],
+      "contentLanguage": ["tr", "en"],
+      "hasSettings": true
+    },
+    {
+      "id": "nuvio-tr-hd-fast-online",
+      "name": "Nuvio TR HD · Hızlı İzle",
+      "description": "Film ve diziler için bağımsız online arama.",
+      "version": "2.0.6",
+      "author": "Nuvio TR HD",
+      "supportedTypes": ["movie", "tv"],
+      "filename": "https://github.io",
+      "enabled": true,
+      "formats": ["hls"],
+      "contentLanguage": ["tr", "en"],
+      "hasSettings": true
+    },
+    {
+      "id": "nuvio-tr-hd-cizgimax",
+      "name": "Nuvio TR HD · CizgiMax",
+      "description": "Animasyon diziler (anime hariç) için Türkçe dublajlı bölüm MP4 dosyaları ve online izleme.",
+      "version": "2.0.6",
+      "author": "Nuvio TR HD",
+      "supportedTypes": ["tv"],
+      "filename": "https://github.io",
+      "enabled": true,
+      "formats": ["mp4", "hls"],
+      "contentLanguage": ["tr"],
+      "hasSettings": true
+    },
+    {
+      "id": "filmmodu",
+      "name": "FilmModu",
+      "description": "FilmModu 1080p Türkçe dublaj ve altyazılı film akışları.",
+      "version": "1.8.45",
+      "author": "falsisdev",
+      "supportedTypes": ["movie", "tv"],
+      "filename": "https://github.io",
+      "enabled": true,
+      "formats": ["hls", "m3u8"],
+      "logo": "https://filmmodu.one",
+      "contentLanguage": ["tr"],
+      "supportsExternalPlayer": true
+    },
+    {
       "id": "hdfilmcehennemi",
       "name": "HDFilmCehennemi",
-      "description": "HDFilmCehennemi 1080p CloseLoad Çift Ses (TR Dublaj / Orijinal) film arşivi.",
+      "description": "HDFilmCehennemi 1080p Çift Ses (TR Dublaj / Orijinal) film arşivi.",
       "version": "1.8.45",
       "author": "falsisdev",
       "supportedTypes": ["movie", "tv"],
@@ -76,6 +133,19 @@
       "logo": "https://google.com",
       "contentLanguage": ["tr", "en"],
       "supportsExternalPlayer": true
+    },
+    {
+      "id": "hdfilmcehennemi2",
+      "name": "HDFilmCehennemi2",
+      "description": "HDFilmCehennemi2 Türkçe dublaj ve altyazılı film/dizi.",
+      "version": "1.0.24",
+      "author": "bigbull",
+      "supportedTypes": ["movie", "tv"],
+      "filename": "https://githubusercontent.com",
+      "enabled": true,
+      "formats": ["m3u8"],
+      "logo": "https://github.io",
+      "contentLanguage": ["tr"]
     },
     {
       "id": "hdfilmdelisi",
@@ -92,51 +162,22 @@
       "supportsExternalPlayer": true
     },
     {
-      "id": "sinemacx",
-      "name": "SinemaCX",
-      "description": "SinemaCX ve Vixolity HLS destekli 1080p Türkçe dublaj film arşivi.",
-      "version": "1.8.45",
-      "author": "falsisdev",
+      "id": "hdfilmizlebest",
+      "name": "HDFilmizleBest",
+      "description": "HDFilmizleBest Türkçe dublaj ve altyazılı film arşivi.",
+      "version": "1.0.19",
+      "author": "bigbull",
       "supportedTypes": ["movie", "tv"],
-      "filename": "https://github.io",
+      "filename": "https://githubusercontent.com",
       "enabled": true,
-      "formats": ["hls", "m3u8"],
-      "logo": "https://google.com",
-      "contentLanguage": ["tr"],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "filmmodu",
-      "name": "FilmModu",
-      "description": "FilmModu canlı segment doğrulamalı 1080p Türkçe dublaj/altyazılı film akışları.",
-      "version": "1.8.45",
-      "author": "falsisdev",
-      "supportedTypes": ["movie", "tv"],
-      "filename": "https://github.io",
-      "enabled": true,
-      "formats": ["hls", "m3u8"],
-      "logo": "https://filmmodu.one",
-      "contentLanguage": ["tr"],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "hdfilmizle",
-      "name": "HDFilmİzle",
-      "description": "HDFilmİzle Vidrame, Vidmoxy ve FastPlay 1080p HLS film arşivi.",
-      "version": "1.8.45",
-      "author": "falsisdev",
-      "supportedTypes": ["movie", "tv"],
-      "filename": "https://github.io",
-      "enabled": true,
-      "formats": ["hls", "m3u8"],
-      "logo": "https://google.com",
-      "contentLanguage": ["tr"],
-      "supportsExternalPlayer": true
+      "formats": ["m3u8", "mp4"],
+      "logo": "https://github.io",
+      "contentLanguage": ["tr"]
     },
     {
       "id": "kultfilmler",
       "name": "KultFilmler",
-      "description": "KultFilmler klasik film ve dizi arşivi; VidMoly / Vidpapi 1080p HLS akışları.",
+      "description": "KultFilmler Türkçe dublaj ve altyazılı kült film arşivi.",
       "version": "1.8.45",
       "author": "falsisdev",
       "supportedTypes": ["movie", "tv"],
@@ -150,7 +191,7 @@
     {
       "id": "liderfilmizle",
       "name": "LiderFilm",
-      "description": "LiderFilm yerli & yabancı Türkçe dublaj film ve dizi arşivi.",
+      "description": "LiderFilm yerli ve Türkçe dublajlı yabancı film/dizi arşivi.",
       "version": "1.8.45",
       "author": "metemel",
       "supportedTypes": ["movie", "tv", "series"],
@@ -162,9 +203,9 @@
       "supportsExternalPlayer": true
     },
     {
-      "id": "setfilmizle",
-      "name": "SetFilmİzle",
-      "description": "SetFilmİzle 1080p FastPlay HLS film ve yabancı dizi arşivi.",
+      "id": "sinemacx",
+      "name": "SinemaCX",
+      "description": "SinemaCX 1080p Türkçe dublaj ve altyazılı film arşivi.",
       "version": "1.8.45",
       "author": "falsisdev",
       "supportedTypes": ["movie", "tv"],
@@ -178,78 +219,33 @@
     {
       "id": "webteizle",
       "name": "Webteİzle",
-      "description": "Webteİzle Türkçe Dublaj ve Altyazılı 1080p film arşivi.",
-      "version": "1.8.45",
-      "author": "falsisdev",
+      "description": "Webteİzle Türkçe dublaj ve altyazılı film/dizi kaynakları.",
+      "version": "1.0.29",
+      "author": "bigbull",
       "supportedTypes": ["movie", "tv"],
-      "filename": "https://github.io",
+      "filename": "https://githubusercontent.com",
       "enabled": true,
-      "formats": ["hls", "m3u8"],
-      "logo": "https://google.com",
-      "contentLanguage": ["tr"],
-      "supportsExternalPlayer": true
+      "formats": ["m3u8"],
+      "logo": "https://github.io",
+      "contentLanguage": ["tr"]
     },
     {
-      "id": "ddizi",
-      "name": "DDizi",
-      "description": "DDizi yerli dizi arşivi; Ciner/Yandex CDN, Dailymotion ve YouTube bölüm akışları.",
-      "version": "1.8.45",
-      "author": "falsisdev",
+      "id": "filmmakinesi",
+      "name": "FilmMakinesi",
+      "description": "FilmMakinesi Türkçe dublaj ve altyazılı film/dizi kaynakları.",
+      "version": "1.0.29",
+      "author": "bigbull",
       "supportedTypes": ["movie", "tv"],
-      "filename": "https://github.io",
+      "filename": "https://githubusercontent.com",
       "enabled": true,
-      "formats": ["mp4", "hls", "m3u8"],
-      "logo": "https://google.com",
-      "contentLanguage": ["tr"],
-      "supportsExternalPlayer": true
+      "formats": ["m3u8"],
+      "logo": "https://github.io",
+      "contentLanguage": ["tr"]
     },
     {
-      "id": "ddizibox",
-      "name": "DDiziBox",
-      "description": "DDiziBox yerli/yabancı Türkçe dublaj dizi ve film arşivi.",
-      "version": "1.8.45",
-      "author": "falsisdev",
-      "supportedTypes": ["movie", "tv", "series"],
-      "filename": "https://github.io",
-      "enabled": true,
-      "formats": ["hls", "m3u8"],
-      "logo": "https://ddizibox.click",
-      "contentLanguage": ["tr", "en"],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "diziboxizle",
-      "name": "DiziBoxİzle",
-      "description": "DiziBoxİzle yabancı dizi arşivi; VidMoly 1080p HLS ve Ok.ru akışları.",
-      "version": "1.8.45",
-      "author": "falsisdev",
-      "supportedTypes": ["movie", "tv"],
-      "filename": "https://github.io",
-      "enabled": true,
-      "formats": ["mp4", "hls", "m3u8"],
-      "logo": "https://google.com",
-      "contentLanguage": ["tr"],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "dizimom",
-      "name": "DiziMom",
-      "description": "DiziMom Türkçe dublaj ve altyazılı yabancı dizi/film arşivi.",
-      "version": "1.8.45",
-      "author": "falsisdev",
-      "supportedTypes": ["movie", "tv"],
-      "filename": "https://github.io",
-      "enabled": true,
-      "formats": ["hls", "m3u8"],
-      "logo": "https://google.com",
-      "contentLanguage": ["tr"],
-      "supportsExternalPlayer": true
-    },
-    {
-      "id": "diziyou",
-      "name": "DiziYou",
-      "description": "DiziYou Türkçe dublaj ve altyazılı yabancı dizi/film arşivi.",
-      "version": "1.8.45"
-    }
-  ]
-}
+      "id": "fullhdfilmizlesene",
+      "name": "FullHDFilmizlesene",
+      "description": "FullHDFilmizlesene Türkçe dublaj ve altyazılı filmler.",
+      "version": "1.0.34",
+      "author": "bigbull",
+      "supportedTypes": ["movie"],
