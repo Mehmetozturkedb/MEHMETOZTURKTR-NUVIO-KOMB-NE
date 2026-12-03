@@ -1,5 +1,145 @@
-{"name":"Mehmetöztürk TR","version":"4.0.0","author":"Mehmetöztürk","description":"7 depodan ayıklanmış, tekrarsız 52 Türkçe dublaj ve yerli dizi/film/TV sağlayıcısı","scrapers":[{"id":"anthology_tv","name":"Anthology Canlı TV","version":"1.8.45","author":"falsisdev","supportedTypes":["tv","channel"],"idPrefixes":["tv:","tv_","tmdb_","iptv_","nv_"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8","mp4","mkv"],"contentLanguage":["tr"],"catalogs":[{"type":"tv","id":"anthology_tv_list","name":"Anthology Canlı TV","extra":[{"name":"search","isRequired":false},{"name":"genre","isRequired":false}]}],"resources":["catalog","meta","stream"],"supportsExternalPlayer":true},{"id":"anthology_diziler","name":"Anthology Diziler (Ulusal Ağlar)","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"catalogs":[{"id":"anthology_diziler","name":"Anthology Dizi (TV Ağları)","type":"series"}],"resources":["catalog","meta","stream"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"anthology_plus","name":"Anthology+","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv","series"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8","mp4"],"contentLanguage":["tr","en"],"supportsExternalPlayer":true},{"id":"nuvio-tr-hd","name":"Nuvio TR HD","version":"2.0.6","author":"Nuvio TR HD","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["mp4","mkv","hls"],"contentLanguage":["tr","en"],"hasSettings":true},{"id":"nuvio-tr-hd-fast-online","name":"Nuvio TR HD · Hızlı İzle","version":"2.0.6","author":"Nuvio TR HD","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls"],"contentLanguage":["tr","en"],"hasSettings":true},{"id":"nuvio-tr-hd-cizgimax","name":"Nuvio TR HD · CizgiMax","version":"2.0.6","author":"Nuvio TR HD","supportedTypes":["tv"],"filename":"https://github.io","enabled":true,"formats":["mp4","hls"],"contentLanguage":["tr"],"hasSettings":true},{"id":"canlitv-spor","name":"CanliTV Spor","version":"1.0.2","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"rectv","name":"RecTV","version":"1.0.27","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"inattvfilmler","name":"InatTV Filmler","version":"1.0.30","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"inattvdizi","name":"InatTV Dizi","version":"1.0.29","author":"bigbull","supportedTypes":["tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},
-{"id":"filmmodu","name":"FilmModu","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"hdfilmcehennemi","name":"HDFilmCehennemi","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr","en"],"supportsExternalPlayer":true},{"id":"hdfilmcehennemi2","name":"HDFilmCehennemi2","version":"1.0.24","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"hdfilmdelisi","name":"HDFilmDelisi","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"hdfilmizle","name":"HDFilmİzle","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"hdfilmizlebest","name":"HDFilmizleBest","version":"1.0.19","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"kultfilmler","name":"KultFilmler","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"liderfilmizle","name":"LiderFilm","version":"1.8.45","author":"metemel","supportedTypes":["movie","tv","series"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"setfilmizle","name":"SetFilmİzle","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"sinemacx","name":"SinemaCX","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"webteizle","name":"Webteİzle","version":"1.0.29","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},
-{"id":"filmmakinesi","name":"FilmMakinesi","version":"1.0.29","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"fullhdfilmizlesene","name":"FullHDFilmizlesene","version":"1.0.34","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"jetfilmizle","name":"JetFilmizle","version":"1.1.26","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"filmekseni","name":"FilmEkseni","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"kralfilmizle","name":"KralFilmizle","version":"1.0.21","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"filmizlehell","name":"FilmizleHell","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"sinemakolik","name":"Sinemakolik","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"filmcibaba","name":"FilmciBaba","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"filmburada","name":"FilmBurada","version":"1.0.19","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"webfilmizle","name":"WebFilmizle","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"zipfilmizle","name":"ZipFilmizle","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},
-{"id":"filmizyon","name":"Filmizyon","version":"1.0.19","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"lovefilm","name":"LoveFilm","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"sinemaizle","name":"SinemaIzle","version":"1.0.19","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"filmizle","name":"Filmizle","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"dizibaba","name":"Dizibaba","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"filmifullizle","name":"FilmiFullizle","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"fullhdfilm","name":"FullHDFilm","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"bicaps","name":"BiCaps","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"buzfilmizle3","name":"BuzFilmizle3","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"filmgecesi","name":"Filmgecesi","version":"1.0.19","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"filmkovasi","name":"FilmKovasi","version":"1.0.21","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},
-{"id":"izlefilm","name":"IzleFilm","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"netfilmizle","name":"NetFilmizle","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"onlinefilmizle","name":"OnlineFilmizle","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"sinezy","name":"Sinezy","version":"1.0.20","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"ultrafilmizle","name":"UltraFilmizle","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"venusfilmizle","name":"VenusFilmizle","version":"1.0.19","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"altiyuzaltmisaltifilm","name":"AltiYuzAltmisAltiFilm","version":"1","author":"MoOnCrOwN","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"sinewix","name":"SineWix","version":"1.0.0","author":"kerimmkirac","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["mp4","mkv"],"contentLanguage":["tr"]},{"id":"dizipal","name":"DiziPal","version":"1.0.39","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"diziyou","name":"DiziYou","version":"1.0.34","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"dizimom","name":"DiziMom","version":"1.1.26","author":"bigbull","supportedTypes":["tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"sezonlukdizi","name":"SezonlukDizi","version":"1.0.33","author":"bigbull","supportedTypes":["tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"yabancidizi","name":"YabancıDizi","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr","en"],"supportsExternalPlayer":true},{"id":"roketdizi","name":"RoketDizi","version":"1.0.20","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"dizifilm","name":"DiziFilm","version":"1.0.3","author":"Justelemir","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr","en"]},{"id":"justflix","name":"JustFlix","version":"1.2.0","author":"Justelemir","supportedTypes":["tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr","en"]},{"id":"dizilife","name":"DiziLife","version":"1.0.21","author":"bigbull","supportedTypes":["tv","movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8"],"contentLanguage":["tr"]},{"id":"ddizi","name":"DDizi","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["mp4","hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"puhutv","name":"PuhuTV","version":"1.8.45","author":"falsisdev","supportedTypes":["tv","movie"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"trdiziizle","name":"TrDiziİzle","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"tvdiziler","name":"TvDiziler","version":"1.8.45","author":"falsisdev","supportedTypes":["movie","tv"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8","mp4"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"youtube_dizifilm","name":"YouTube Dizi & Film","version":"1.8.45","author":"metemel","supportedTypes":["movie","tv","series"],"filename":"https://github.io","enabled":true,"formats":["hls","m3u8","mp4"],"contentLanguage":["tr"],"supportsExternalPlayer":true},{"id":"yesilcamtv","name":"YesilCamTv","version":"1.0.34","author":"bigbull","supportedTypes":["movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"belgeselx","name":"BelgeselX","version":"1.0.31","author":"bigbull","supportedTypes":["tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["mp4"],"contentLanguage":["tr"]},{"id":"turkcecizgi","name":"TurkceCizgi","version":"1.0.19","author":"bigbull","supportedTypes":["movie","tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]},{"id":"cizgisite","name":"CizgiSite","version":"1.0.19","author":"bigbull","supportedTypes":["tv"],"filename":"https://githubusercontent.com","enabled":true,"formats":["mp4","m3u8"],"contentLanguage":["tr"]},{"id":"cizgivedizi","name":"ÇizgiVeDizi","version":"1.1.0","author":"Wekmed","supportedTypes":["tv","movie"],"filename":"https://githubusercontent.com","enabled":true,"formats":["m3u8","mp4"],"contentLanguage":["tr"]}]}
+const https = require("https");
+const fs = require("fs");
+
+const SOURCE_REPOS = [
+  { name: "Antoloji", url: "https://falsisdev.github.io/anthology/manifest.json" },
+  { name: "Bigbullapp", url: "https://repo.bigbullapp.com/nuvio/manifest.json" },
+  { name: "Cvnflix Türkçe", url: "https://raw.githubusercontent.com/onrcvndev/nuvio-plugin-tr/main/manifest.json" },
+  { name: "Justelemir", url: "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/manifest.json" },
+  { name: "Moon crown", url: "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json" },
+  { name: "Nuvio tr hd", url: "https://burhanb3.github.io/nuvio-tr-hd/manifest.json" },
+  { name: "Wekmed", url: "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json" }
+];
+function fetchJson(url) {
+  return new Promise((resolve, reject) => {
+    https
+      .get(url, { headers: { "User-Agent": "Nuvio-Repo-Merger" } }, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          return resolve(fetchJson(res.headers.location));
+        }
+        if (res.statusCode !== 200) {
+          return reject(new Error(`HTTP ${res.statusCode} -> ${url}`));
+        }
+        let raw = "";
+        res.on("data", (chunk) => (raw += chunk));
+        res.on("end", () => {
+          try {
+            resolve(JSON.parse(raw));
+          } catch (err) {
+            reject(new Error(`JSON parse hatası (${url}): ${err.message}`));
+          }
+        });
+      })
+      .on("error", reject);
+  });
+}
+
+function extractProviders(manifestData) {
+  if (Array.isArray(manifestData)) return manifestData;
+  if (!manifestData || typeof manifestData !== "object") return [];
+  for (const key of ["providers", "addons", "streams", "sources", "items", "plugins"]) {
+    if (Array.isArray(manifestData[key])) return manifestData[key];
+  }
+  for (const val of Object.values(manifestData)) {
+    if (Array.isArray(val) && val.length > 0 && typeof val[0] === "object") {
+      return val;
+    }
+  }
+  return [];
+}
+function normalizeText(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .replaceAll("ı", "i")
+    .replaceAll("İ", "i")
+    .replaceAll("ğ", "g")
+    .replaceAll("ü", "u")
+    .replaceAll("ş", "s")
+    .replaceAll("ö", "o")
+    .replaceAll("ç", "c");
+}
+
+function hasTurkishDubAndSub(provider) {
+  const blob = normalizeText(JSON.stringify(provider));
+
+  const hasDub =
+    blob.includes("dublaj") ||
+    blob.includes("dubbed") ||
+    blob.includes("tr dub") ||
+    blob.includes("turkce dub") ||
+    (blob.includes("turkce") && (blob.includes("ses") || blob.includes("audio")));
+
+  const hasSub =
+    blob.includes("altyazi") ||
+    blob.includes("alt yazi") ||
+    blob.includes("subtitle") ||
+    blob.includes("subtitles") ||
+    blob.includes("tr sub") ||
+    blob.includes("turkce sub") ||
+    (blob.includes("turkce") && blob.includes("sub"));
+
+  return hasDub && hasSub;
+}
+function getProviderName(provider) {
+  return String(provider?.name ?? provider?.title ?? provider?.id ?? "").trim();
+}
+
+function getProviderKey(name) {
+  return normalizeText(name).replace(/[^a-z0-9]/g, "");
+}
+
+function deduplicateProviders(providers) {
+  const uniqueMap = new Map();
+
+  for (const item of providers) {
+    const rawName = getProviderName(item);
+    const key = getProviderKey(rawName);
+    if (!key) continue;
+
+    if (!uniqueMap.has(key)) {
+      uniqueMap.set(key, { ...item, name: rawName });
+    } else {
+      const existing = uniqueMap.get(key);
+      const existingLen = JSON.stringify(existing).length;
+      const currentLen = JSON.stringify(item).length;
+      if (currentLen > existingLen) {
+        uniqueMap.set(key, { ...item, name: rawName });
+      }
+    }
+  }
+
+  return Array.from(uniqueMap.values());
+}
+async function buildMergedManifest() {
+  const collected = [];
+
+  for (const repo of SOURCE_REPOS) {
+    try {
+      const data = await fetchJson(repo.url);
+      const items = extractProviders(data);
+      for (const provider of items) {
+        if (hasTurkishDubAndSub(provider)) {
+          collected.push(provider);
+        }
+      }
+      console.log(`[OK] ${repo.name}: ${items.length} sağlayıcı tarandı.`);
+    } catch (err) {
+      console.warn(`[UYARI] ${repo.name} alınamadı: ${err.message}`);
+    }
+  }
+
+  const finalProviders = deduplicateProviders(collected);
+
+  const outputManifest = {
+    id: "com.mehmetozturk.nuvio.tr.birlesik",
+    version: "1.0.0",
+    name: "Nuvio TR Birleşik Depo",
+    description: "Türkçe dublaj ve Türkçe altyazı destekli, çakışmasız birleştirilmiş sağlayıcı deposu.",
+    providers: finalProviders
+  };
+
+  fs.writeFileSync("manifest.json", JSON.stringify(outputManifest, null, 2), "utf8");
+  console.log(`Tamamlandı. Toplam benzersiz sağlayıcı sayısı: ${finalProviders.length}`);
+}
+
+buildMergedManifest();
