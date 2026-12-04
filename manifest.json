@@ -1,10 +1,14 @@
-# part1.py
+#!/usr/bin/env python3
+"""
+Nuvio Combined Manifest Builder
+Fetches multiple Nuvio manifests, filters providers,
+and produces a single merged manifest.json
+"""
 import json
 import re
-import requests
-from collections import OrderedDict
+import sys
+from urllib.request import urlopen, Request
 
-# Birleştirilecek manifest URL'leri
 MANIFEST_URLS = [
     "https://falsisdev.github.io/anthology/manifest.json",
     "https://repo.bigbullapp.com/nuvio/manifest.json",
@@ -12,125 +16,173 @@ MANIFEST_URLS = [
     "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/manifest.json",
     "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
     "https://burhanb3.github.io/nuvio-tr-hd/manifest.json",
-    "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json"
+    "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json",
 ]
 
-# Yeni manifest dosyasının temel bilgileri
-NEW_MANIFEST_NAME = "Birleşik Nuvio Deposu"
-NEW_MANIFEST_VERSION = "1.0.0"
-NEW_MANIFEST_AUTHOR = "Birlestirici"
-NEW_MANIFEST_DESCRIPTION = "Birden fazla Nuvio deposundan birleştirilmiş Türkçe film ve dizi sağlayıcıları."
+OUTPUT_FILE = "manifest.json"
 
-# Filtreleme için anahtar kelimeler
-ANIME_KEYWORDS = ["anime", "ani", "manga"]
-HINDI_ONLY_KEYWORDS = ["hintçe", "hindi", "bollywood"]
-TURKISH_KEYWORDS = ["türkçe", "turkce", "tr dublaj", "türkçe dublaj", "türkçe altyazı", "turkce altyazi"]# part2.py
-def fetch_manifest(url):
-    """Verilen URL'den manifest dosyasını indirir ve JSON olarak döndürür."""
+ANIME_KEYWORDS = ["anime", "manga"]
+HINDI_KEYWORDS = ["hindi", "bollywood", "hint"]
+TR_KEYWORDS = ["türk", "turk", "turkce", "tr dublaj", "tr altyazi", "tr sub"]
+
+
+def download_json(url):
     try:
-        response = requests.get(url, timeout=30)
-        response.raise_for_status()
-        return response.json()
+        req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8"))
     except Exception as e:
-        print(f"Manifest indirilemedi: {url} - Hata: {e}")
+        print(f"[WARN] fetch failed: {url} -> {e}")
         return None
 
-def collect_scrapers():
-    """Tüm manifestleri indirir ve sağlayıcı listelerini birleştirir."""
-    all_scrapers = []
-    for url in MANIFEST_URLS:
-        manifest = fetch_manifest(url)
-        if not manifest:
-            continue
-        scrapers = manifest.get("scrapers", [])
-        # Her sağlayıcıya kaynak repo bilgisini ekle (çakışma çözümü için)
-        repo_name = url.split("/")[2]  # Örn: falsisdev.github.io
-        for scraper in scrapers:
-            scraper["_source_repo"] = repo_name
-        all_scrapers.extend(scrapers)
-    print(f"Toplam {len(all_scrapers)} sağlayıcı toplandı.")
-    return all_scrapers# part3.py
+
+def text_of(scraper):
+    parts = []
+    for k in ("name", "title", "description", "id", "author"):
+        v = scraper.get(k)
+        if isinstance(v, str):
+            parts.append(v)
+    return " ".join(parts).lower()
+
+
+def get_languages(scraper):
+    for k in ("contentLanguage", "contentLanguages", "languages",
+              "language", "langs", "lang"):
+        v = scraper.get(k)
+        if isinstance(v, str):
+            return [v.lower()]
+        if isinstance(v, list):
+            return [str(x).lower() for x in v if x]
+    return []
+
+
 def is_turkish(scraper):
-    """Sağlayıcının Türkçe içerik sunup sunmadığını kontrol eder."""
-    langs = scraper.get("contentLanguage", [])
-    if "tr" in langs:
+    langs = get_languages(scraper)
+    if any(l.startswith("tr") for l in langs):
         return True
-    # Dil bilgisi yoksa açıklamaya bak
-    text = (scraper.get("name", "") + " " + scraper.get("description", "")).lower()
-    return any(kw in text for kw in TURKISH_KEYWORDS)
+    t = text_of(scraper)
+    if any(kw in t for kw in TR_KEYWORDS):
+        return True
+    if langs:
+        return False
+    return True
+
 
 def is_anime(scraper):
-    """Sağlayıcının anime içerikli olup olmadığını kontrol eder."""
-    text = (scraper.get("name", "") + " " + scraper.get("description", "")).lower()
-    return any(kw in text for kw in ANIME_KEYWORDS)
+    return any(kw in text_of(scraper) for kw in ANIME_KEYWORDS)
+
 
 def is_hindi_only(scraper):
-    """Sağlayıcının yalnızca Hintçe dublaj sunduğunu kontrol eder."""
-    langs = scraper.get("contentLanguage", [])
-    if langs == ["hi"]:
-        return True
-    text = (scraper.get("name", "") + " " + scraper.get("description", "")).lower()
-    return any(kw in text for kw in HINDI_ONLY_KEYWORDS) and "tr" not in langs
+    langs = get_languages(scraper)
+    if langs:
+        if all(l.startswith("hi") for l in langs):
+            return True
+        if any(l.startswith("tr") for l in langs):
+            return False
+    t = text_of(scraper)
+    has_hi = any(kw in t for kw in HINDI_KEYWORDS)
+    has_tr = any(kw in t for kw in TR_KEYWORDS)
+    return has_hi and not has_tr
+
 
 def should_keep(scraper):
-    """Filtreleme kriterlerine göre sağlayıcının tutulup tutulmayacağını belirler."""
     if is_anime(scraper):
         return False
     if is_hindi_only(scraper):
         return False
     if not is_turkish(scraper):
         return False
-    return True# part4.py
-def resolve_conflicts(scrapers):
-    """Aynı isimdeki sağlayıcıları yeniden adlandırarak çakışmaları çözer."""
-    name_counts = {}
-    for s in scrapers:
-        name = s.get("name", s.get("id", "isimsiz"))
-        name_counts[name] = name_counts.get(name, 0) + 1
+    return True
 
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_") or "item"
+
+
+def build_manifest():
+    collected = []
+    seen_urls = set()
+
+    for url in MANIFEST_URLS:
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        print(f"[INFO] fetching {url}")
+        m = download_json(url)
+        if not m:
+            continue
+
+        scrapers = (m.get("scrapers") or m.get("providers")
+                    or m.get("plugins") or m.get("sources") or [])
+        if not isinstance(scrapers, list):
+            print(f"[WARN] unexpected format: {url}")
+            continue
+
+        try:
+            repo_tag = slug(url.split("/")[2])
+        except Exception:
+            repo_tag = slug(url)
+
+        for s in scrapers:
+            if isinstance(s, dict):
+                s = dict(s)
+                s["_src"] = repo_tag
+                collected.append(s)
+
+        print(f"[INFO] {len(scrapers)} items from {url}")
+
+    print(f"[INFO] total collected: {len(collected)}")
+
+    filtered = [s for s in collected if should_keep(s)]
+    print(f"[INFO] after filter: {len(filtered)}")
+
+    used_names = set()
     used_ids = set()
-    for s in scrapers:
-        original_name = s.get("name", s.get("id", "isimsiz"))
-        original_id = s.get("id", original_name.lower().replace(" ", "_"))
+    final = []
 
-        # İsim çakışması varsa repo adını ekle
-        if name_counts[original_name] > 1:
-            new_name = f"{original_name} ({s.get('_source_repo', 'bilinmeyen')})"
-            s["name"] = new_name
-        else:
-            s["name"] = original_name
+    for s in filtered:
+        src = s.pop("_src", "repo")
 
-        # ID çakışmasını önle
-        new_id = original_id
-        counter = 1
-        while new_id in used_ids:
-            new_id = f"{original_id}_{counter}"
-            counter += 1
-        s["id"] = new_id
-        used_ids.add(new_id)
-    return scrapers
+        name = s.get("name") or s.get("title") or "scraper"
+        sid = s.get("id") or slug(name)
 
-def build_manifest(scrapers):
-    """Filtrelenmiş ve çakışmaları giderilmiş sağlayıcılardan yeni manifest oluşturur."""
-    filtered = [s for s in scrapers if should_keep(s)]
-    print(f"Filtreleme sonrası {len(filtered)} sağlayıcı kaldı.")
-    resolved = resolve_conflicts(filtered)
+        if name in used_names:
+            candidate = f"{name} [{src}]"
+            i = 2
+            while candidate in used_names:
+                candidate = f"{name} [{src}-{i}]"
+                i += 1
+            name = candidate
+        used_names.add(name)
+
+        base = sid
+        candidate_id = base
+        i = 2
+        while candidate_id in used_ids:
+            candidate_id = f"{base}_{i}"
+            i += 1
+        used_ids.add(candidate_id)
+
+        s["name"] = name
+        s["id"] = candidate_id
+        final.append(s)
 
     manifest = {
-        "name": NEW_MANIFEST_NAME,
-        "version": NEW_MANIFEST_VERSION,
-        "author": NEW_MANIFEST_AUTHOR,
-        "description": NEW_MANIFEST_DESCRIPTION,
-        "scrapers": resolved
+        "name": "Combined Nuvio Repository",
+        "version": "1.0.0",
+        "author": "combiner",
+        "description": "Merged Turkish movie and TV providers from multiple repos.",
+        "scrapers": final,
     }
-    return manifest# part5.py
+    return manifest
+
+
 if __name__ == "__main__":
-    all_scrapers = collect_scrapers()
-    final_manifest = build_manifest(all_scrapers)
-
-    # Sonucu manifest.json dosyasına yaz
-    with open("manifest.json", "w", encoding="utf-8") as f:
-        json.dump(final_manifest, f, ensure_ascii=False, indent=2)
-
-    print("Yeni manifest.json dosyası oluşturuldu.")
-    print(f"Toplam sağlayıcı sayısı: {len(final_manifest['scrapers'])}")
+    try:
+        m = build_manifest()
+        with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+            json.dump(m, f, ensure_ascii=False, indent=2)
+        print(f"[OK] wrote {OUTPUT_FILE} with {len(m['scrapers'])} scrapers")
+    except Exception as e:
+        print(f"[ERROR] {e}", file=sys.stderr)
+        sys.exit(1)
