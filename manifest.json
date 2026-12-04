@@ -1,145 +1,136 @@
-const https = require("https");
-const fs = require("fs");
+# part1.py
+import json
+import re
+import requests
+from collections import OrderedDict
 
-const SOURCE_REPOS = [
-  { name: "Antoloji", url: "https://falsisdev.github.io/anthology/manifest.json" },
-  { name: "Bigbullapp", url: "https://repo.bigbullapp.com/nuvio/manifest.json" },
-  { name: "Cvnflix Türkçe", url: "https://raw.githubusercontent.com/onrcvndev/nuvio-plugin-tr/main/manifest.json" },
-  { name: "Justelemir", url: "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/manifest.json" },
-  { name: "Moon crown", url: "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json" },
-  { name: "Nuvio tr hd", url: "https://burhanb3.github.io/nuvio-tr-hd/manifest.json" },
-  { name: "Wekmed", url: "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json" }
-];
-function fetchJson(url) {
-  return new Promise((resolve, reject) => {
-    https
-      .get(url, { headers: { "User-Agent": "Nuvio-Repo-Merger" } }, (res) => {
-        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-          return resolve(fetchJson(res.headers.location));
-        }
-        if (res.statusCode !== 200) {
-          return reject(new Error(`HTTP ${res.statusCode} -> ${url}`));
-        }
-        let raw = "";
-        res.on("data", (chunk) => (raw += chunk));
-        res.on("end", () => {
-          try {
-            resolve(JSON.parse(raw));
-          } catch (err) {
-            reject(new Error(`JSON parse hatası (${url}): ${err.message}`));
-          }
-        });
-      })
-      .on("error", reject);
-  });
-}
+# Birleştirilecek manifest URL'leri
+MANIFEST_URLS = [
+    "https://falsisdev.github.io/anthology/manifest.json",
+    "https://repo.bigbullapp.com/nuvio/manifest.json",
+    "https://raw.githubusercontent.com/onrcvndev/nuvio-plugin-tr/main/manifest.json",
+    "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/manifest.json",
+    "https://raw.githubusercontent.com/mooncrown04/nuviotr/refs/heads/main/manifest.json",
+    "https://burhanb3.github.io/nuvio-tr-hd/manifest.json",
+    "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json"
+]
 
-function extractProviders(manifestData) {
-  if (Array.isArray(manifestData)) return manifestData;
-  if (!manifestData || typeof manifestData !== "object") return [];
-  for (const key of ["providers", "addons", "streams", "sources", "items", "plugins"]) {
-    if (Array.isArray(manifestData[key])) return manifestData[key];
-  }
-  for (const val of Object.values(manifestData)) {
-    if (Array.isArray(val) && val.length > 0 && typeof val[0] === "object") {
-      return val;
+# Yeni manifest dosyasının temel bilgileri
+NEW_MANIFEST_NAME = "Birleşik Nuvio Deposu"
+NEW_MANIFEST_VERSION = "1.0.0"
+NEW_MANIFEST_AUTHOR = "Birlestirici"
+NEW_MANIFEST_DESCRIPTION = "Birden fazla Nuvio deposundan birleştirilmiş Türkçe film ve dizi sağlayıcıları."
+
+# Filtreleme için anahtar kelimeler
+ANIME_KEYWORDS = ["anime", "ani", "manga"]
+HINDI_ONLY_KEYWORDS = ["hintçe", "hindi", "bollywood"]
+TURKISH_KEYWORDS = ["türkçe", "turkce", "tr dublaj", "türkçe dublaj", "türkçe altyazı", "turkce altyazi"]# part2.py
+def fetch_manifest(url):
+    """Verilen URL'den manifest dosyasını indirir ve JSON olarak döndürür."""
+    try:
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()
+        return response.json()
+    except Exception as e:
+        print(f"Manifest indirilemedi: {url} - Hata: {e}")
+        return None
+
+def collect_scrapers():
+    """Tüm manifestleri indirir ve sağlayıcı listelerini birleştirir."""
+    all_scrapers = []
+    for url in MANIFEST_URLS:
+        manifest = fetch_manifest(url)
+        if not manifest:
+            continue
+        scrapers = manifest.get("scrapers", [])
+        # Her sağlayıcıya kaynak repo bilgisini ekle (çakışma çözümü için)
+        repo_name = url.split("/")[2]  # Örn: falsisdev.github.io
+        for scraper in scrapers:
+            scraper["_source_repo"] = repo_name
+        all_scrapers.extend(scrapers)
+    print(f"Toplam {len(all_scrapers)} sağlayıcı toplandı.")
+    return all_scrapers# part3.py
+def is_turkish(scraper):
+    """Sağlayıcının Türkçe içerik sunup sunmadığını kontrol eder."""
+    langs = scraper.get("contentLanguage", [])
+    if "tr" in langs:
+        return True
+    # Dil bilgisi yoksa açıklamaya bak
+    text = (scraper.get("name", "") + " " + scraper.get("description", "")).lower()
+    return any(kw in text for kw in TURKISH_KEYWORDS)
+
+def is_anime(scraper):
+    """Sağlayıcının anime içerikli olup olmadığını kontrol eder."""
+    text = (scraper.get("name", "") + " " + scraper.get("description", "")).lower()
+    return any(kw in text for kw in ANIME_KEYWORDS)
+
+def is_hindi_only(scraper):
+    """Sağlayıcının yalnızca Hintçe dublaj sunduğunu kontrol eder."""
+    langs = scraper.get("contentLanguage", [])
+    if langs == ["hi"]:
+        return True
+    text = (scraper.get("name", "") + " " + scraper.get("description", "")).lower()
+    return any(kw in text for kw in HINDI_ONLY_KEYWORDS) and "tr" not in langs
+
+def should_keep(scraper):
+    """Filtreleme kriterlerine göre sağlayıcının tutulup tutulmayacağını belirler."""
+    if is_anime(scraper):
+        return False
+    if is_hindi_only(scraper):
+        return False
+    if not is_turkish(scraper):
+        return False
+    return True# part4.py
+def resolve_conflicts(scrapers):
+    """Aynı isimdeki sağlayıcıları yeniden adlandırarak çakışmaları çözer."""
+    name_counts = {}
+    for s in scrapers:
+        name = s.get("name", s.get("id", "isimsiz"))
+        name_counts[name] = name_counts.get(name, 0) + 1
+
+    used_ids = set()
+    for s in scrapers:
+        original_name = s.get("name", s.get("id", "isimsiz"))
+        original_id = s.get("id", original_name.lower().replace(" ", "_"))
+
+        # İsim çakışması varsa repo adını ekle
+        if name_counts[original_name] > 1:
+            new_name = f"{original_name} ({s.get('_source_repo', 'bilinmeyen')})"
+            s["name"] = new_name
+        else:
+            s["name"] = original_name
+
+        # ID çakışmasını önle
+        new_id = original_id
+        counter = 1
+        while new_id in used_ids:
+            new_id = f"{original_id}_{counter}"
+            counter += 1
+        s["id"] = new_id
+        used_ids.add(new_id)
+    return scrapers
+
+def build_manifest(scrapers):
+    """Filtrelenmiş ve çakışmaları giderilmiş sağlayıcılardan yeni manifest oluşturur."""
+    filtered = [s for s in scrapers if should_keep(s)]
+    print(f"Filtreleme sonrası {len(filtered)} sağlayıcı kaldı.")
+    resolved = resolve_conflicts(filtered)
+
+    manifest = {
+        "name": NEW_MANIFEST_NAME,
+        "version": NEW_MANIFEST_VERSION,
+        "author": NEW_MANIFEST_AUTHOR,
+        "description": NEW_MANIFEST_DESCRIPTION,
+        "scrapers": resolved
     }
-  }
-  return [];
-}
-function normalizeText(value) {
-  return String(value ?? "")
-    .toLowerCase()
-    .replaceAll("ı", "i")
-    .replaceAll("İ", "i")
-    .replaceAll("ğ", "g")
-    .replaceAll("ü", "u")
-    .replaceAll("ş", "s")
-    .replaceAll("ö", "o")
-    .replaceAll("ç", "c");
-}
+    return manifest# part5.py
+if __name__ == "__main__":
+    all_scrapers = collect_scrapers()
+    final_manifest = build_manifest(all_scrapers)
 
-function hasTurkishDubAndSub(provider) {
-  const blob = normalizeText(JSON.stringify(provider));
+    # Sonucu manifest.json dosyasına yaz
+    with open("manifest.json", "w", encoding="utf-8") as f:
+        json.dump(final_manifest, f, ensure_ascii=False, indent=2)
 
-  const hasDub =
-    blob.includes("dublaj") ||
-    blob.includes("dubbed") ||
-    blob.includes("tr dub") ||
-    blob.includes("turkce dub") ||
-    (blob.includes("turkce") && (blob.includes("ses") || blob.includes("audio")));
-
-  const hasSub =
-    blob.includes("altyazi") ||
-    blob.includes("alt yazi") ||
-    blob.includes("subtitle") ||
-    blob.includes("subtitles") ||
-    blob.includes("tr sub") ||
-    blob.includes("turkce sub") ||
-    (blob.includes("turkce") && blob.includes("sub"));
-
-  return hasDub && hasSub;
-}
-function getProviderName(provider) {
-  return String(provider?.name ?? provider?.title ?? provider?.id ?? "").trim();
-}
-
-function getProviderKey(name) {
-  return normalizeText(name).replace(/[^a-z0-9]/g, "");
-}
-
-function deduplicateProviders(providers) {
-  const uniqueMap = new Map();
-
-  for (const item of providers) {
-    const rawName = getProviderName(item);
-    const key = getProviderKey(rawName);
-    if (!key) continue;
-
-    if (!uniqueMap.has(key)) {
-      uniqueMap.set(key, { ...item, name: rawName });
-    } else {
-      const existing = uniqueMap.get(key);
-      const existingLen = JSON.stringify(existing).length;
-      const currentLen = JSON.stringify(item).length;
-      if (currentLen > existingLen) {
-        uniqueMap.set(key, { ...item, name: rawName });
-      }
-    }
-  }
-
-  return Array.from(uniqueMap.values());
-}
-async function buildMergedManifest() {
-  const collected = [];
-
-  for (const repo of SOURCE_REPOS) {
-    try {
-      const data = await fetchJson(repo.url);
-      const items = extractProviders(data);
-      for (const provider of items) {
-        if (hasTurkishDubAndSub(provider)) {
-          collected.push(provider);
-        }
-      }
-      console.log(`[OK] ${repo.name}: ${items.length} sağlayıcı tarandı.`);
-    } catch (err) {
-      console.warn(`[UYARI] ${repo.name} alınamadı: ${err.message}`);
-    }
-  }
-
-  const finalProviders = deduplicateProviders(collected);
-
-  const outputManifest = {
-    id: "com.mehmetozturk.nuvio.tr.birlesik",
-    version: "1.0.0",
-    name: "Nuvio TR Birleşik Depo",
-    description: "Türkçe dublaj ve Türkçe altyazı destekli, çakışmasız birleştirilmiş sağlayıcı deposu.",
-    providers: finalProviders
-  };
-
-  fs.writeFileSync("manifest.json", JSON.stringify(outputManifest, null, 2), "utf8");
-  console.log(`Tamamlandı. Toplam benzersiz sağlayıcı sayısı: ${finalProviders.length}`);
-}
-
-buildMergedManifest();
+    print("Yeni manifest.json dosyası oluşturuldu.")
+    print(f"Toplam sağlayıcı sayısı: {len(final_manifest['scrapers'])}")
