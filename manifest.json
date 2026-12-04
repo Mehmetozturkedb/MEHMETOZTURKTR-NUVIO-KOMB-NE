@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-Nuvio Combined Manifest Builder
-Fetches multiple Nuvio manifests, filters providers,
-and produces a single merged manifest.json
+Nuvio Combined Manifest Builder - Loose Filter Version
 """
 import json
 import re
 import sys
 from urllib.request import urlopen, Request
+from urllib.parse import urljoin
 
 MANIFEST_URLS = [
     "https://falsisdev.github.io/anthology/manifest.json",
@@ -56,32 +55,17 @@ def get_languages(scraper):
     return []
 
 
-def is_turkish(scraper):
-    langs = get_languages(scraper)
-    if any(l.startswith("tr") for l in langs):
-        return True
-    t = text_of(scraper)
-    if any(kw in t for kw in TR_KEYWORDS):
-        return True
-    if langs:
-        return False
-    return True
-
-
 def is_anime(scraper):
     return any(kw in text_of(scraper) for kw in ANIME_KEYWORDS)
 
 
 def is_hindi_only(scraper):
     langs = get_languages(scraper)
-    if langs:
-        if all(l.startswith("hi") for l in langs):
-            return True
-        if any(l.startswith("tr") for l in langs):
-            return False
+    if langs and all(l.startswith("hi") for l in langs):
+        return True
     t = text_of(scraper)
     has_hi = any(kw in t for kw in HINDI_KEYWORDS)
-    has_tr = any(kw in t for kw in TR_KEYWORDS)
+    has_tr = any(kw in t for kw in TR_KEYWORDS) or any(l.startswith("tr") for l in langs)
     return has_hi and not has_tr
 
 
@@ -90,9 +74,16 @@ def should_keep(scraper):
         return False
     if is_hindi_only(scraper):
         return False
-    if not is_turkish(scraper):
-        return False
     return True
+
+
+def fix_urls(scraper, base_url):
+    for key in ("url", "scriptUrl", "script_url", "file", "filename", "source"):
+        if key in scraper and isinstance(scraper[key], str):
+            v = scraper[key]
+            if not v.startswith(("http://", "https://")):
+                scraper[key] = urljoin(base_url, v)
+    return scraper
 
 
 def slug(s):
@@ -112,8 +103,9 @@ def build_manifest():
         if not m:
             continue
 
-        scrapers = (m.get("scrapers") or m.get("providers")
-                    or m.get("plugins") or m.get("sources") or [])
+        scrapers = (m.get("scrapers") or m.get("providers") or
+                    m.get("plugins") or m.get("sources") or
+                    m.get("scraper") or [])
         if not isinstance(scrapers, list):
             print(f"[WARN] unexpected format: {url}")
             continue
@@ -127,6 +119,7 @@ def build_manifest():
             if isinstance(s, dict):
                 s = dict(s)
                 s["_src"] = repo_tag
+                fix_urls(s, url)
                 collected.append(s)
 
         print(f"[INFO] {len(scrapers)} items from {url}")
@@ -142,7 +135,6 @@ def build_manifest():
 
     for s in filtered:
         src = s.pop("_src", "repo")
-
         name = s.get("name") or s.get("title") or "scraper"
         sid = s.get("id") or slug(name)
 
